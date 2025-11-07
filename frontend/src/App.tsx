@@ -1,37 +1,27 @@
-import { Link, Route, Routes, useNavigate } from "react-router-dom";
-import Login from "./pages/Login";
-import Shifts from "./pages/Shifts";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import NotFound from "./pages/NotFound";
 
-export default function App() {
-  const navigate = useNavigate();
-  const token = localStorage.getItem("token");
+const queryClient = new QueryClient();
 
-  function logout() {
-    localStorage.removeItem("token");
-    navigate("/login");
-  }
-
-  return (
-    <div className="app-shell">
-      <nav className="app-nav">
-        <div className="link-group">
-          <Link to="/">Shifts</Link>
-          {!token && <Link to="/login">Login</Link>}
-        </div>
-        {token && (
-          <button className="glass-button" onClick={logout}>
-            Logout
-          </button>
-        )}
-      </nav>
-      <div className="content-card">
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Shifts />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
-      </div>
-    </div>
-  );
-}
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
 
-
+export default App;
